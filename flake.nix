@@ -135,6 +135,16 @@
           isWork = false;
           sessionizerPaths = [ "~/repos" ];
         };
+        # The PC's Ubuntu WSL: standalone Home Manager on top of Ubuntu, whose
+        # account is keobkeig rather than rxue.
+        ubuntu-wsl = {
+          isWork = false;
+          username = "keobkeig";
+          sessionizerPaths = [
+            "~/repos"
+            "/mnt/d/code"
+          ];
+        };
         # Keyed by hostname so `nh darwin switch` / `darwin-rebuild` need no
         # -H flag, matching how workstation already works.
         richie-mpb = {
@@ -198,6 +208,7 @@
           # import-from-derivation and would have required building Linux
           # derivations mid-evaluation.
           workstation = self.nixosConfigurations.workstation.config.system.build.toplevel;
+          ubuntu-wsl = self.homeConfigurations.keobkeig.activationPackage;
           wsl = self.nixosConfigurations.wsl.config.system.build.toplevel;
         };
       };
@@ -229,6 +240,22 @@
             home-manager.users.${username} = import ./home;
           }
         ];
+      };
+
+      # The PC's Ubuntu WSL: Home Manager alone (no NixOS), so the Mac's
+      # zsh/p10k setup runs there too. Keyed by the bare username so a plain
+      # `home-manager switch --flake ~/nixos-config` finds it.
+      homeConfigurations.keobkeig = home-manager.lib.homeManagerConfiguration {
+        pkgs = import nixpkgs {
+          system = "x86_64-linux";
+          config.allowUnfree = true;
+        };
+        extraSpecialArgs = {
+          inherit inputs;
+          userConfig = userConfigFor "ubuntu-wsl";
+          profile = "ubuntu-wsl";
+        };
+        modules = [ ./home ];
       };
 
       # NixOS-WSL (integrated Home Manager, CLI-only)

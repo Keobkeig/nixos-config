@@ -12,6 +12,7 @@
         "darwin"
         "nixos-desktop"
         "wsl"
+        "ubuntu-wsl"
       ];
       message = "Unknown Home Manager profile '${profile}'.";
     }
@@ -28,6 +29,9 @@
   ]
   ++ lib.optionals (profile == "wsl") [
     ./profiles/wsl.nix
+  ]
+  ++ lib.optionals (profile == "ubuntu-wsl") [
+    ./profiles/ubuntu-wsl.nix
   ];
 
   home.username = userConfig.username;
