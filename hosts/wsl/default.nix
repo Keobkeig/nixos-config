@@ -26,6 +26,8 @@ in
 
   users.users.${userConfig.username} = {
     isNormalUser = true;
+    # Keep the Rex user service (home/rex.nix) running while logged out.
+    linger = true;
     description = userConfig.username;
     extraGroups = [ "wheel" ];
     shell = pkgs.zsh;

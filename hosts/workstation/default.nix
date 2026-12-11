@@ -75,6 +75,8 @@
   # User account
   users.users.${userConfig.username} = {
     isNormalUser = true;
+    # Keep the Rex user service (home/rex.nix) running while logged out.
+    linger = true;
     description = userConfig.username;
     extraGroups = [
       "networkmanager"

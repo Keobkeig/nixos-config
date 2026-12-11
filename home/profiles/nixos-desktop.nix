@@ -11,6 +11,7 @@
     inputs.dms.homeModules.default
 
     ../ghostty.nix
+    ../rex.nix
     ../dms.nix
     ../spicetify.nix
     ../zathura.nix

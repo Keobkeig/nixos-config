@@ -78,6 +78,14 @@
       url = "github:herdrdev/herdr/v0.8.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Rex — terminal multiplexer server for the Linux machines (prebuilt binary
+    # flake, stable channel). flake.lock pins the release; `nix flake update rex`
+    # moves to the newest one.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
