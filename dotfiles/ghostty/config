@@ -6,7 +6,8 @@ font-size = 13
 theme = Catppuccin Macchiato
 
 # Window
-background-opacity = 0.95
+background = #000000
+background-opacity = 0.85
 window-padding-x = 8
 window-padding-y = 8
 
