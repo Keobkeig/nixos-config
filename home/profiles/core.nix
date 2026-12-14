@@ -20,6 +20,7 @@ in
     ../git.nix
     ../zsh.nix
     ../herdr.nix
+    ../claude.nix
   ];
 
   home.packages =
