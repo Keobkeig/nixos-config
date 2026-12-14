@@ -10,6 +10,8 @@ This directory recreates the current Catppuccin Macchiato Windows shell:
 - Edge app-mode shortcuts for Outlook, Outlook Calendar, and Teams
 - Optional Microsoft 365 Stylus userstyle
 
+Rex Server and the Ubuntu WSL setup live in [`rex/`](rex/README.md).
+
 Zebar is intentionally not included. Running YASB and Zebar together creates
 duplicate bars and work areas.
 
