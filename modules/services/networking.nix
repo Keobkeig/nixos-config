@@ -1,20 +1,23 @@
-{ config, pkgs, ... }:
-
 {
-  # NetworkManager
-  networking.networkmanager.enable = true;
+  flake.modules.nixos.networking =
+    { config, pkgs, ... }:
 
-  # Firewall
-  networking.firewall = {
-    enable = true;
-    allowedTCPPorts = [ ];
-    allowedUDPPorts = [ ];
-  };
+    {
+      # NetworkManager
+      networking.networkmanager.enable = true;
 
-  # mDNS/DNS-SD
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-    openFirewall = true;
-  };
+      # Firewall
+      networking.firewall = {
+        enable = true;
+        allowedTCPPorts = [ ];
+        allowedUDPPorts = [ ];
+      };
+
+      # mDNS/DNS-SD
+      services.avahi = {
+        enable = true;
+        nssmdns4 = true;
+        openFirewall = true;
+      };
+    };
 }

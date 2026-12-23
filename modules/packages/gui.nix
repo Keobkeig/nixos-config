@@ -1,71 +1,75 @@
-{
-  config,
-  pkgs,
-  inputs,
-  ...
-}:
+{ inputs, ... }:
 
 {
-  environment.systemPackages = with pkgs; [
-    # Communication
-    discord
-    slack
+  flake.modules.nixos.gui =
+    {
+      config,
+      pkgs,
+      ...
+    }:
 
-    # Media
-    mpv # vlc dropped: mpv is scriptable, lighter, better Wayland support
-    spotify
+    {
+      environment.systemPackages = with pkgs; [
+        # Communication
+        discord
+        slack
 
-    # Productivity
-    libreoffice
-    obsidian
+        # Media
+        mpv # vlc dropped: mpv is scriptable, lighter, better Wayland support
+        spotify
 
-    # PDF viewer
-    zathura
+        # Productivity
+        libreoffice
+        obsidian
 
-    # Screenshots
-    grim
-    slurp
-    satty
+        # PDF viewer
+        zathura
 
-    # Audio control
-    pavucontrol
+        # Screenshots
+        grim
+        slurp
+        satty
 
-    # Image viewer (replaces imv + loupe: Wayland-native and keyboard-driven
-    # like imv, but with the thumbnails/gallery loupe was kept for)
-    swayimg
+        # Audio control
+        pavucontrol
 
-    # Code editors
-    zed-editor
-    vscode
+        # Image viewer (replaces imv + loupe: Wayland-native and keyboard-driven
+        # like imv, but with the thumbnails/gallery loupe was kept for)
+        swayimg
 
-    # File manager (GUI; yazi covers the terminal side)
-    nautilus
+        # Code editors
+        zed-editor
+        vscode
 
-    # Utilities
-    localsend # AirDrop-style transfer between the Mac, Windows and this box
-    xournalpp # PDF annotation
-    bitwarden-desktop
+        # File manager (GUI; yazi covers the terminal side)
+        nautilus
 
-    # Gaming
-    lutris
+        # Utilities
+        localsend # AirDrop-style transfer between the Mac, Windows and this box
+        xournalpp # PDF annotation
+        bitwarden-desktop
 
-    # Zen Browser
-    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-  ];
+        # Gaming
+        lutris
 
-  # Enable Steam
-  programs.steam = {
-    enable = true;
-    remotePlay.openFirewall = true;
-    dedicatedServer.openFirewall = true;
-    gamescopeSession.enable = true;
-  };
+        # Zen Browser
+        inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ];
 
-  # Gamemode for performance optimization
-  programs.gamemode.enable = true;
+      # Enable Steam
+      programs.steam = {
+        enable = true;
+        remotePlay.openFirewall = true;
+        dedicatedServer.openFirewall = true;
+        gamescopeSession.enable = true;
+      };
 
-  # GVFS (mounting, trash, network shares) and Tumbler (thumbnails) back
-  # Nautilus, which replaced Thunar.
-  services.gvfs.enable = true;
-  services.tumbler.enable = true;
+      # Gamemode for performance optimization
+      programs.gamemode.enable = true;
+
+      # GVFS (mounting, trash, network shares) and Tumbler (thumbnails) back
+      # Nautilus, which replaced Thunar.
+      services.gvfs.enable = true;
+      services.tumbler.enable = true;
+    };
 }

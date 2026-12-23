@@ -12,21 +12,31 @@ around one shared Unix Home Manager profile.
 - **Shell**: Zsh + Powerlevel10k + Tmux
 - **Editor**: Neovim (symlinked config for mutability)
 
-## Profile Architecture
+## Layout (dendritic)
 
-All Unix-like targets import `home/profiles/core.nix`. The core owns Git, Zsh,
-Neovim, tmux, Herdr, CLI tools, language toolchains, LSPs, and shared
-Catppuccin behavior. Platform profiles add only their unique responsibilities:
+Every `.nix` file under `modules/` is a [flake-parts](https://flake.parts) module,
+loaded automatically by [import-tree](https://github.com/vic/import-tree) (paths
+containing a `_` component are skipped). A file adds one feature, for every
+class it touches, to `flake.modules.<class>.<aspect>`:
 
-| Profile | Flake output | Unique responsibilities |
+- `modules/home/` — Home Manager aspects. Files that add to `homeManager.base`
+  (core packages, git, zsh, neovim, tmux, herdr, claude) apply on every machine.
+- `modules/{hardware,services,desktop,packages,theme}/` — NixOS aspects.
+  `niri`, `dms` and `stylix` each define a NixOS and a Home Manager half.
+- `modules/hosts/` — one file per machine: picks aspects and defines the flake
+  output and its check. Host-only settings live there too.
+
+| Host | Flake output | Aspects beyond `base` |
 | --- | --- | --- |
-| macOS | `darwinConfigurations.richie-mpb` | nix-darwin, Aerospace, macOS paths, keychain integration |
-| NixOS desktop | `nixosConfigurations.workstation` | Hardware, Niri, DMS, Stylix, GUI apps, gaming and services |
-| NixOS-WSL | `nixosConfigurations.wsl` | WSL integration, headless security tools and Windows interoperability |
-| Native Windows | `windows\Install-WindowsSetup.ps1` | YASB, GlazeWM, AutoHotkey and Windows application integration |
+| macOS | `darwinConfigurations.richie-mpb` | catppuccin, ghostty, zed; Aerospace, MacTeX path |
+| NixOS desktop | `nixosConfigurations.workstation` | hardware, niri, dms, stylix, GUI apps, gaming, services, rex |
+| NixOS-WSL | `nixosConfigurations.wsl` | catppuccin, rex, security-tools |
+| Ubuntu WSL (PC) | `homeConfigurations.keobkeig` | catppuccin; Windows rex wrapper |
+| Native Windows | `windows\Install-WindowsSetup.ps1` | YASB, GlazeWM, AutoHotkey (PowerShell, not Nix) |
 
-Shared package sets live in `lib/package-sets.nix`. Native Windows remains
-PowerShell-managed because Nix does not manage the Windows host directly.
+Shared values are flake-level options, not `specialArgs`: `config.username` and
+`config.palette` in any flake-parts module; `sessionizer.paths` inside Home
+Manager. A work machine adds the `work` Home Manager aspect.
 
 ## Fresh Install
 
@@ -88,7 +98,7 @@ cd /mnt/home/rxue/nixos-config
 
 # Update hardware-configuration.nix with generated one
 # Update boot.nix LUKS UUID
-# Update hosts/workstation/hardware-configuration.nix UUIDs
+# Update modules/hosts/workstation/_hardware-configuration.nix UUIDs
 
 nixos-install --flake .#workstation
 ```
@@ -173,18 +183,17 @@ sudo nixos-rebuild switch --rollback
 # Manual cleanup
 sudo nix-collect-garbage --delete-older-than 14d
 
-# Automatic: configured weekly in hosts/workstation/default.nix
+# Automatic: configured weekly in modules/hosts/workstation/default.nix
 ```
 
 ## Adding Packages
 
 Edit the appropriate module:
 
-- **Shared Unix CLI tools and languages**: `lib/package-sets.nix`
-- **Shared shell/editor behavior**: `home/profiles/core.nix`
-- **macOS-only behavior**: `home/profiles/darwin.nix`
-- **NixOS desktop-only behavior**: `home/profiles/nixos-desktop.nix`
-- **WSL-only behavior**: `home/profiles/wsl.nix`
+- **Shared Unix CLI tools, languages, shell behavior**: `modules/home/base.nix`
+- **One machine only**: its file in `modules/hosts/`
+- **A new feature**: a new file in `modules/` defining `flake.modules.<class>.<name>`,
+  then add `<name>` to the hosts that want it
 - **Security tools**: `modules/packages/security.nix`
 - **GUI apps**: `modules/packages/gui.nix`
 
