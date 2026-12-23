@@ -1,0 +1,264 @@
+{
+  "telemetry.telemetryLevel": "off",
+  "extensions.autoUpdate": "off",
+  "extensions.autoCheckUpdates": false,
+  "extensions.supportNodeGlobalNavigator": true,
+  "extensions.ignoreRecommendations": true,
+  "direnv.path.executable": "/etc/profiles/per-user/rxue/bin/direnv",
+  "application.shellEnvironmentResolutionTimeout": 30,
+  "update.showReleaseNotes": false,
+  "java.completion.matchCase": "off",
+  "terminal.integrated.env.osx": {
+    "JAVA_HOME": "/Users/rxue/wpilib/2024/jdk",
+    "PATH": "/Users/rxue/wpilib/2024/jdk/bin:${env:PATH}"
+  },
+  "workbench.colorTheme": "Catppuccin Macchiato",
+  "workbench.iconTheme": "catppuccin-macchiato",
+  "catppuccin.accentColor": "sapphire",
+  "catppuccin.bracketMode": "neovim",
+"catppuccin.workbenchMode": "flat",
+  "redhat.telemetry.enabled": false,
+  "editor.fontFamily": "'JetBrainsMono NF', Menlo, Monaco, 'Courier New', monospace",
+  "terminal.integrated.fontFamily": "JetBrainsMono NF",
+  "window.commandCenter": false,
+  "workbench.layoutControl.enabled": false,
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": true,
+    "markdown": true,
+    "scminput": false,
+    "python": true,
+    "latex": true
+  },
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-pdf",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "xelatex",
+      "command": "xelatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "pdflatex",
+      "command": "pdflatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "bibtex",
+      "command": "bibtex",
+      "args": [
+        "%DOCFILE%"
+      ],
+      "env": {}
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "pdfLaTeX",
+      "tools": [
+        "pdflatex"
+      ]
+    },
+    {
+      "name": "latexmk 🔃",
+      "tools": [
+        "latexmk"
+      ]
+    },
+    {
+      "name": "xelatex",
+      "tools": [
+        "xelatex"
+      ]
+    },
+    {
+      "name": "pdflatex ➞ bibtex ➞ pdflatex`×2",
+      "tools": [
+        "pdflatex",
+        "bibtex",
+        "pdflatex",
+        "pdflatex"
+      ]
+    },
+    {
+      "name": "xelatex ➞ bibtex ➞ xelatex`×2",
+      "tools": [
+        "xelatex",
+        "bibtex",
+        "xelatex",
+        "xelatex"
+      ]
+    }
+  ],
+  "github.copilot.advanced": {},
+  "editor.unicodeHighlight.invisibleCharacters": false,
+  "[java]": {
+    "editor.formatOnSave": true,
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+    "editor.defaultFormatter": "redhat.java"
+  },
+  "java.test.config": {
+    "template": "junit-jupiter",
+    "testLevel": "module",
+    "testTemplate": "junit-jupiter"
+  },
+  "java.completion.favoriteStaticMembers": [
+    "org.junit.Assert.*",
+    "org.junit.Assume.*",
+    "org.junit.jupiter.api.Assertions.*",
+    "org.junit.jupiter.api.Assumptions.*",
+    "org.junit.jupiter.api.DynamicContainer.*",
+    "org.junit.jupiter.api.DynamicTest.*",
+    "org.mockito.Mockito.*",
+    "org.mockito.ArgumentMatchers.*",
+    "org.mockito.Answers.*"
+  ],
+  "java.project.sourcePaths": [
+    "src"
+  ],
+  "java.project.outputPath": "bin",
+  "java.project.referencedLibraries": [
+    "lib/**/*.jar"
+  ],
+  "editor.minimap.enabled": false,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.smoothScrolling": true,
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "workbench.list.smoothScrolling": true,
+  "terminal.integrated.smoothScrolling": true,
+  "workbench.editor.empty.hint": "hidden",
+  "explorer.decorations.colors": false,
+  "explorer.compactFolders": false,
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.venv/**": true,
+    "**/venv/**": true,
+    "**/target/**": true,
+    "**/.next/**": true,
+    "**/__pycache__/**": true,
+    "**/.pytest_cache/**": true,
+    "**/.ruff_cache/**": true
+  },
+  "files.readonlyInclude": {
+    "**/.cargo/registry/src/**/*.rs": true,
+    "**/lib/rustlib/src/rust/library/**/*.rs": true,
+  },
+  "code-runner.executorMapByGlob": {
+    "*.rs": "cd $dir && rustc $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+  },
+  "workbench.sideBar.location": "right",
+  "go.toolsManagement.autoUpdate": true,
+  "[cpp]": {
+    "editor.wordBasedSuggestions": "off",
+    "editor.semanticHighlighting.enabled": true,
+    "editor.stickyScroll.defaultModel": "foldingProviderModel",
+    "editor.suggest.insertMode": "replace"
+  },
+  "latex-workshop.view.autoFocus.enabled": true,
+  "latex-workshop.latex.autoBuild.run": "onFileChange",
+  "latex-workshop.view.outline.sync.viewer": true,
+  "latex-workshop.view.pdf.ref.viewer": "tabOrBrowser",
+  "latex-workshop.view.pdf.viewer": "legacy",
+  "latex-utilities.message.update.show": false,
+  "latex-workshop.latex.autoClean.run": "onBuilt",
+  "[latex]": {
+    "editor.defaultFormatter": "James-Yu.latex-workshop"
+  },
+  "git.ignoreRebaseWarning": true,
+  "remote.SSH.defaultExtensions": [
+    "tamasfe.even-better-toml",
+    "waderyan.gitblame",
+    "mhutchie.git-graph",
+    "VisualStudioExptTeam.vscodeintellicode",
+    "VisualStudioExptTeam.intellicode-api-usage-examples",
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy",
+    "ms-python.isort"
+  ],
+  "editor.tokenColorCustomizations": {},
+  "C_Cpp.errorSquiggles": "enabled",
+  "terminal.integrated.allowedLinkSchemes": [
+    "file",
+    "http",
+    "https",
+    "mailto",
+    "vscode",
+    "vscode-insiders",
+    "docker-desktop"
+  ],
+  "diffEditor.maxComputationTime": 0,
+  "githubPullRequests.createOnPublishBranch": "never",
+  "notebook.lineNumbers": "on",
+  "haskell.manageHLS": "GHCup",
+  "[ocaml][ocaml.interface]": {
+    "editor.tabSize": 4,
+    "editor.rulers": [
+      80
+    ],
+    "editor.formatOnSave": true
+  },
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "chat.mcp.gallery.enabled": true,
+  "claudeCode.preferredLocation": "panel",
+  "svelte.enable-ts-plugin": true,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "editor.formatOnSave": true,
+  "latex-workshop.formatting.latexindent.args": [
+    "-c",
+    "%DIR%/",
+    "%TMPFILE%",
+    "-m",
+    "-y=defaultIndent: '%INDENT%',modifyLineBreaks:textWrapOptions:columns:80"
+  ],
+  "latex-workshop.formatting.latex": "latexindent",
+  "latex-workshop.formatting.latexindent.path": "/opt/homebrew/bin/latexindent",
+  "githubPullRequests.pullBranch": "never",
+  "github-enterprise.uri": "https://github.coecis.cornell.edu",
+  "workbench.startupEditor": "none",
+  "chat.tools.urls.autoApprove": {
+    "https://code.visualstudio.com": true,
+    "https://github.com/microsoft/vscode/wiki/*": true,
+    "https://github.com": {
+      "approveRequest": false,
+      "approveResponse": true
+    }
+  },
+  "chat.permissions.default": "autoApprove",
+  "chat.viewSessions.orientation": "stacked",
+  "adoProductivity.github.enabled": false,
+  "github.copilot.chat.githubMcpServer.enabled": true,
+  "security.workspace.trust.untrustedFiles": "open",
+  "security.allowedUNCHosts": [
+    "wsl.localhost"
+  ],
+  "python.useEnvironmentsExtension": false,
+  "python.analysis.typeCheckingMode": "standard",
+  "claudeCode.hideOnboarding": true
+}

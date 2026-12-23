@@ -11,6 +11,7 @@ in
     modules = [
       config.flake.modules.darwin.richie-mpb
       config.flake.modules.darwin.auto-upgrade
+      config.flake.modules.darwin.apps
       inputs.determinate.darwinModules.default
 
       inputs.home-manager.darwinModules.home-manager
@@ -71,6 +72,44 @@ in
       };
 
       # Set once at install, then left alone — same contract as NixOS stateVersion.
+      # macOS settings, as they were set by hand on this Mac. A new Mac gets them
+      # on its first switch; change them here rather than in System Settings.
+      system.defaults = {
+        dock = {
+          autohide = true;
+          tilesize = 78;
+          show-recents = false;
+          mineffect = "scale";
+          minimize-to-application = false;
+          wvous-br-corner = 14; # Quick Note
+        };
+        NSGlobalDomain = {
+          AppleInterfaceStyle = "Dark";
+          KeyRepeat = 2;
+          InitialKeyRepeat = 15;
+          ApplePressAndHoldEnabled = false;
+          AppleShowAllExtensions = true;
+          AppleShowScrollBars = "Always";
+          NSAutomaticSpellingCorrectionEnabled = false;
+          NSAutomaticInlinePredictionEnabled = false;
+          "com.apple.swipescrolldirection" = false;
+        };
+        finder = {
+          AppleShowAllFiles = true;
+          ShowStatusBar = true;
+          FXPreferredViewStyle = "Nlsv";
+          NewWindowTarget = "Recents";
+          ShowExternalHardDrivesOnDesktop = true;
+        };
+        trackpad = {
+          Clicking = true;
+          TrackpadRightClick = true;
+          TrackpadThreeFingerDrag = false;
+        };
+        screencapture.location = "~/Documents";
+        WindowManager.GloballyEnabled = false; # Stage Manager
+      };
+
       system.stateVersion = 7;
     };
 
@@ -82,6 +121,7 @@ in
         hm.catppuccin
         hm.ghostty
         hm.zed
+        hm.vscode
       ];
 
       home.sessionVariables.NH_FLAKE = "$HOME/nixos-config";
