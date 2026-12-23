@@ -90,6 +90,13 @@ in
       # never reaches PATH and VS Code's LaTeX Workshop can't spawn pdflatex.
       home.sessionPath = [ "/Library/TeX/texbin" ];
 
+      # Home Manager owns ~/.zprofile now; these were in the hand-written one.
+      programs.zsh.profileExtra = ''
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+        source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+        export PATH="$HOME/.rokit/bin:$PATH"
+      '';
+
       nix.gc = {
         automatic = true;
         dates = "weekly";
