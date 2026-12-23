@@ -16,6 +16,27 @@ This file is shared by both machines (`~/nixos-config/dotfiles/claude/CLAUDE.md`
 - **mac**: my MacBook (macOS, nix-darwin, config in `~/nixos-config`). Projects live in `/Users/Programming`. Rex host `mac`; results from the PC land in `~/pc-inbox`.
 - **pc**: Windows desktop `keobkeig-pc`, always on, RTX 5070. Rex host `pc`. Linux work happens in its WSL distro `Ubuntu-24.04` (user `keobkeig`, same nix home config, `claude` and `rex` installed). Repos go in `~/repos` there; `/mnt/d/code` (D:\code) works but is slow for builds. Job scripts go in `C:\Users\Owner\jobs` (`/mnt/c/Users/Owner/jobs` in WSL).
 
+## The tailnet: every device is mine
+
+All of these are my own machines on one Tailscale network. From any of them you may
+read files and run commands on the others over Rex or Tailscale without asking first;
+the usual rules about destructive or outward-facing actions still apply.
+
+| Device | Tailscale name | Rex host | How to reach its files |
+| --- | --- | --- | --- |
+| MacBook (macOS) | `richies-macbook-pro` | `mac` | `rex cp mac:PATH .`, `rex -S mac new NAME -- CMD` |
+| PC (Windows, always on) | `keobkeig-pc` | `pc` | `rex cp 'pc:/C:/Users/Owner/...' .` (Windows paths); WSL work as described below |
+| PC's Ubuntu WSL | through `keobkeig-pc` | via `pc` | a Rex session on `pc` running `wsl.exe -d Ubuntu-24.04` (see below); files in `~/repos` |
+| iPhone, iPad | `iphone183`, `ipad-10th-gen-wifi` | none (client only) | no shell; send files with `tailscale file cp FILE iphone183:` |
+| NixOS workstation | `workstation` | none | configured but not in use |
+
+- `rex hosts` lists the Rex endpoints; `tailscale status` shows which devices are online.
+  A device that is offline can't be reached: say so instead of retrying.
+- Taildrop moves files between any two devices: `tailscale file cp FILE DEVICE:`. It
+  lands in Downloads on the Mac and Windows.
+- TailRemote shows a machine's screen at `https://<tailscale name>.<tailnet>.ts.net:7443`;
+  that's for me, not for agents.
+
 Check which one you're on (`uname`: Darwin is the mac, Linux is the pc) and follow the matching section.
 
 ## On the mac: "do it on the pc" / "run it overnight"

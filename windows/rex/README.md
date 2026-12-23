@@ -23,12 +23,12 @@ signed in to the synced host list.
 From PowerShell (sudo asks for the Ubuntu password twice):
 
 ```powershell
-wsl.exe -d Ubuntu-24.04 -e bash ./windows/rex/wsl-home-setup.sh
+wsl.exe -d Ubuntu-24.04 -e bash ./bootstrap.sh
 ```
 
 It installs nix, clones this repo to `~/nixos-config`, applies Home Manager and makes
-nix's zsh the login shell. Later updates: `git pull` there and re-run the Home
-Manager activation (step 3 of the script).
+nix's zsh the login shell. After that the machine updates itself daily from master
+(`modules/auto-upgrade.nix`).
 
 ## 3. Rex panes open WSL zsh
 

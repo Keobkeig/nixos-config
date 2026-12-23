@@ -10,6 +10,7 @@ in
   flake.darwinConfigurations.richie-mpb = inputs.nix-darwin.lib.darwinSystem {
     modules = [
       config.flake.modules.darwin.richie-mpb
+      config.flake.modules.darwin.auto-upgrade
       inputs.determinate.darwinModules.default
 
       inputs.home-manager.darwinModules.home-manager

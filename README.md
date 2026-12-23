@@ -38,6 +38,27 @@ Shared values are flake-level options, not `specialArgs`: `config.username` and
 `config.palette` in any flake-parts module; `sessionizer.paths` inside Home
 Manager. A work machine adds the `work` Home Manager aspect.
 
+## New machine
+
+On a Mac, Linux box or WSL distro:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Keobkeig/nixos-config/master/bootstrap.sh | bash
+```
+
+It installs Nix, clones this repo, applies the machine's host config (add one under
+`modules/hosts/` first if it's new), and asks whether to set up Tailscale and the
+TailRemote host. On Windows, `windows/Install-WindowsSetup.ps1` asks the same.
+
+## Updates
+
+Nothing to do by hand. A daily GitHub Action (`.github/workflows/update.yml`)
+updates `flake.lock` and pushes it to master only if every host evaluates and the
+Mac builds. Each machine then pulls master and switches daily
+(`modules/auto-upgrade.nix`; Mac log: `/var/log/nixos-config-upgrade.log`). A
+machine whose `~/nixos-config` is on another branch, or can't fast-forward, is
+left alone. AI CLIs come from `llm-agents.nix`, which is updated daily.
+
 ## Fresh Install
 
 ### 1. Partition the Disk

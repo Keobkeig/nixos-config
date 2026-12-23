@@ -16,6 +16,8 @@
       # applied theming by hand and set qt.style = "gtk2" (long dead, and not
       # actually applying against SDDM's Qt6).
       stylix = {
+        # Stylix master tracks nixpkgs unstable but lags its version bump.
+        enableReleaseChecks = false;
         enable = true;
 
         # An explicit scheme is deliberate: with base16Scheme unset, Stylix derives

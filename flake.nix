@@ -37,6 +37,12 @@
       flake = false;
     };
 
+    # DankMaterialShell's login greeter (split out of the dms repo).
+    dank-greeter = {
+      url = "github:duxlabs-dev/dux-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -54,7 +60,7 @@
     };
 
     nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL/2605.7.2";
+      url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -65,23 +71,28 @@
 
     stylix = {
       # Linux theming engine: one scheme drives GTK, Qt, cursors, fonts and apps.
-      # Pinned to the release matching our nixpkgs, same discipline as nix-darwin;
-      # bump both in lockstep.
-      url = "github:nix-community/stylix/release-26.05";
+      # master pairs with nixpkgs unstable, like nix-darwin below.
+      url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-darwin = {
-      # nix-darwin enforces that its release matches nixpkgs'. Our nixpkgs pin is
-      # currently 26.05, so this tracks the matching nix-darwin-26.05 branch.
-      # IMPORTANT: bump this branch in lockstep whenever nixpkgs moves to a new
-      # release (master pairs with nixpkgs-unstable), or eval will fail loudly.
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      # nix-darwin enforces that its release matches nixpkgs'. nixpkgs tracks
+      # unstable, which nix-darwin master pairs with, so `nix flake update` never
+      # needs a branch bump. (A release branch here froze updates at 26.05.)
+      url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Determinate's own module, so nix-darwin can opt out of managing Nix.
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
+
+    # Fast-moving AI CLIs (claude-code, opencode, gemini-cli), updated daily
+    # upstream, so they don't wait on nixpkgs.
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # herdr — agent-aware terminal multiplexer (not in our pinned nixpkgs yet).
     # Pinned by tag; bump the tag to update. Deliberately does NOT follow our

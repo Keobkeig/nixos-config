@@ -13,7 +13,7 @@ in
     }:
 
     {
-      imports = [ inputs.dms.nixosModules.greeter ];
+      imports = [ inputs.dank-greeter.nixosModules.default ];
 
       # greetd running DankMaterialShell's own greeter, replacing SDDM.
       #
@@ -23,7 +23,7 @@ in
       # looks like the session it leads to -- without reintroducing KDE.
       services.greetd.enable = true;
 
-      programs.dank-material-shell.greeter = {
+      programs.dms-greeter = {
         enable = true;
         compositor.name = "niri";
 

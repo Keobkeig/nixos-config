@@ -89,7 +89,8 @@ in
             pyright
             ruff
             gopls
-
+          ])
+          ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
             opencode
             gemini-cli
           ])
@@ -117,6 +118,12 @@ in
               gnused
             ]
           );
+
+        # Rex's config, linked (not copied) so edits in Rex save to the repo. The
+        # Windows side copies the same files to %AppData%\rex.
+        xdg.configFile = lib.genAttrs [ "rex/init.lua" "rex/Catppuccin Macchiato Black" ] (f: {
+          source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/${f}";
+        });
 
         programs.bat.enable = true;
 
@@ -234,8 +241,8 @@ in
             "--color=fg:${palette.text},header:${palette.red},info:${palette.mauve},pointer:${palette.rosewater}"
             "--color=marker:${palette.rosewater},fg+:${palette.text},prompt:${palette.mauve},hl+:${palette.red}"
           ];
-          fileWidgetCommand = "fd --type f --hidden --follow --exclude .git";
-          changeDirWidgetCommand = "fd --type d --hidden --follow --exclude .git";
+          fileWidget.command = "fd --type f --hidden --follow --exclude .git";
+          changeDirWidget.command = "fd --type d --hidden --follow --exclude .git";
         };
 
         programs.direnv = {

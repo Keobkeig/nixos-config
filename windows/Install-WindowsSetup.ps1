@@ -214,6 +214,44 @@ if ($InstallPackages) {
     Install-WingetPackage -Id 'AutoHotkey.AutoHotkey'
 }
 
+# Rex: the same init.lua and theme as the Mac (dotfiles/rex).
+$rexTarget = Join-Path $env:APPDATA 'rex'
+New-Item -ItemType Directory -Path $rexTarget -Force | Out-Null
+Copy-Item -Path (Join-Path $root '..\dotfiles\rex\*') -Destination $rexTarget -Force
+
+# A new machine gets offered Tailscale and TailRemote; once installed, both
+# update themselves and these questions stop.
+function Confirm-Choice([string] $Question) {
+    (Read-Host "$Question [y/N]") -match '^[yY]'
+}
+
+function Test-Installed([string] $DisplayName) {
+    $keys = @(
+        'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+        'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+        'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
+    )
+    [bool] (Get-ItemProperty -Path $keys -ErrorAction SilentlyContinue |
+        Where-Object { $_.PSObject.Properties['DisplayName'] -and $_.DisplayName -like "$DisplayName*" })
+}
+
+if (-not (Test-Installed 'Tailscale') -and (Confirm-Choice 'Join this PC to your tailnet with Tailscale?')) {
+    Install-WingetPackage -Id 'Tailscale.Tailscale'
+    Write-Host 'Sign in from the Tailscale tray icon.'
+}
+
+if (-not (Test-Installed 'TailRemote') -and (Confirm-Choice 'Install the TailRemote host (see and control this PC from your other devices)?')) {
+    $url = 'https://github.com/LewisOrton/tailremote/releases/latest/download/TailRemote-windows-x64-setup.exe'
+    $setup = Join-Path $env:TEMP 'TailRemote-setup.exe'
+    Invoke-WebRequest -Uri $url -OutFile $setup
+    Invoke-WebRequest -Uri "$url.sha256" -OutFile "$setup.sha256"
+    $expected = ((Get-Content -LiteralPath "$setup.sha256" -Raw) -split '\s+')[0]
+    if ((Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash -ne $expected) {
+        throw 'The TailRemote download failed its checksum.'
+    }
+    Start-Process -FilePath $setup -Wait
+}
+
 $yasbPath = Join-Path $env:ProgramFiles 'YASB\yasb.exe'
 $glazePath = Join-Path $env:ProgramFiles 'glzr.io\GlazeWM\glazewm.exe'
 $autoHotkeyCandidates = @(

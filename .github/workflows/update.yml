@@ -1,0 +1,40 @@
+# Daily: update flake.lock, and push it to master only if every host still
+# evaluates and the Mac's system builds. Machines then pull and switch on
+# their own (modules/auto-upgrade.nix).
+name: update flake.lock
+
+on:
+  schedule:
+    - cron: "0 7 * * *" # ~2-3 am US Eastern
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: DeterminateSystems/determinate-nix-action@v3
+
+      - run: nix flake update
+
+      - name: Evaluate every host
+        run: |
+          nix eval --raw .#nixosConfigurations.workstation.config.system.build.toplevel.drvPath
+          nix eval --raw .#nixosConfigurations.wsl.config.system.build.toplevel.drvPath
+          nix eval --raw .#homeConfigurations.keobkeig.activationPackage.drvPath
+
+      - name: Build the Mac
+        run: nix build .#darwinConfigurations.richie-mpb.system --no-link
+
+      - name: Push
+        run: |
+          git diff --quiet flake.lock && { echo "no changes"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "flake.lock: daily update" flake.lock
+          git push

@@ -16,6 +16,7 @@ in
     modules = [
       hm.base
       hm.catppuccin
+      hm.auto-upgrade
       hm.ubuntu-wsl
     ];
   };
@@ -34,7 +35,7 @@ in
       };
 
       home.packages = [
-        pkgs.claude-code
+        inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
         # The Windows Rex CLI, so WSL can reach the PC's Rex server and other hosts (-S mac).
         (pkgs.writeShellScriptBin "rex" ''
           # rex.exe resolves /abs paths against the Windows cwd (C:\ under /mnt/c), so hand it

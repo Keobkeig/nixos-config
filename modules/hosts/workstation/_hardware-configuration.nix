@@ -31,7 +31,6 @@
   # LUKS encryption (machine-specific; moved here from modules/hardware/boot.nix)
   boot.initrd.luks.devices."cryptroot" = {
     device = "/dev/disk/by-uuid/REPLACE-WITH-LUKS-UUID";
-    preLVM = true;
     allowDiscards = true;
   };
 
