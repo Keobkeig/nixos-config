@@ -10,8 +10,10 @@ alias la='eza -la --icons'
 alias lt='eza --tree --icons'
 alias l='eza -l --icons'
 
-# Home Manager (macOS)
-alias hms='home-manager switch --flake ~/nixos-config#rxue@macbook'
+# Rebuild this machine from ~/nixos-config (nh reads NH_FLAKE)
+if [[ $OSTYPE == darwin* ]]; then alias hms='nh darwin switch'
+elif [[ -e /etc/NIXOS ]]; then alias hms='nh os switch'
+else alias hms='nh home switch'; fi
 
 # CTF/Security tools
 # John utilities: use PATH version (Nix), fallback to Homebrew (version-independent)

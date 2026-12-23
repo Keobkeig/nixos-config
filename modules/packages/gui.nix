@@ -16,14 +16,12 @@
 
         # Media
         mpv # vlc dropped: mpv is scriptable, lighter, better Wayland support
-        spotify
 
         # Productivity
         libreoffice
         obsidian
 
         # PDF viewer
-        zathura
 
         # Screenshots
         grim
@@ -45,7 +43,6 @@
         nautilus
 
         # Utilities
-        localsend # AirDrop-style transfer between the Mac, Windows and this box
         xournalpp # PDF annotation
         bitwarden-desktop
 

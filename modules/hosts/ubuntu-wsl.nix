@@ -27,6 +27,12 @@ in
     {
       targets.genericLinux.enable = true;
 
+      nix.gc = {
+        automatic = true;
+        dates = "weekly";
+        options = "--delete-older-than 14d";
+      };
+
       home.packages = [
         pkgs.claude-code
         # The Windows Rex CLI, so WSL can reach the PC's Rex server and other hosts (-S mac).

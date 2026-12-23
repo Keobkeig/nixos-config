@@ -28,10 +28,7 @@
   flake.modules.homeManager.niri =
     { config, pkgs, ... }:
     {
-      home.packages = with pkgs; [
-        wl-clipboard
-        xclip
-      ];
+      home.packages = [ pkgs.xclip ];
 
       xdg.configFile."niri/config.kdl".source =
         config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/niri/config.kdl";

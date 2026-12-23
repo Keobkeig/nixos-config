@@ -85,10 +85,13 @@ in
             vscode-langservers-extracted
             lua-language-server
             nil
-            nixpkgs-fmt
+            nixfmt
             pyright
             ruff
             gopls
+
+            opencode
+            gemini-cli
           ])
           ++ [
             # rustup exposes a rust-analyzer proxy. Prefer the standalone LSP while
