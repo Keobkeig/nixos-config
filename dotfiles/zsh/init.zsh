@@ -41,8 +41,6 @@ fi
 # Spicetify
 [ -d "$HOME/.spicetify" ] && export PATH="$HOME/.spicetify:$PATH"
 
-# opencode
-
 # Google Cloud SDK (installed via Nix in home.packages; manual fallback below)
 if ! command -v gcloud &>/dev/null; then
   [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ] && source "$HOME/google-cloud-sdk/path.zsh.inc"
