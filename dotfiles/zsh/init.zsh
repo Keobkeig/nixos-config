@@ -3,6 +3,9 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+# No duplicate PATH entries when shells nest.
+typeset -U path
+
 # opam init (if exists)
 [[ ! -r ~/.opam/opam-init/init.zsh ]] || source ~/.opam/opam-init/init.zsh > /dev/null 2> /dev/null
 
@@ -26,7 +29,6 @@ fi
 
 # Homebrew paths (macOS, version-independent via /opt/homebrew/opt/)
 if [ -d "/opt/homebrew" ]; then
-  [ -d /opt/homebrew/opt/openjdk/bin ] && export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
   [ -d /opt/homebrew/opt/postgresql@17/bin ] && export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
   [ -d /opt/homebrew/opt/openvpn/sbin ] && export PATH="/opt/homebrew/opt/openvpn/sbin:$PATH"
   [ -d /opt/homebrew/opt/openssl@3 ] && export OPENSSL_ROOT_DIR="/opt/homebrew/opt/openssl@3"
@@ -40,12 +42,6 @@ fi
 
 # Spicetify
 [ -d "$HOME/.spicetify" ] && export PATH="$HOME/.spicetify:$PATH"
-
-# Google Cloud SDK (installed via Nix in home.packages; manual fallback below)
-if ! command -v gcloud &>/dev/null; then
-  [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ] && source "$HOME/google-cloud-sdk/path.zsh.inc"
-  [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ] && source "$HOME/google-cloud-sdk/completion.zsh.inc"
-fi
 
 # Secret env vars (not tracked in git)
 [[ -f "$HOME/.secrets" ]] && source "$HOME/.secrets"
@@ -69,5 +65,3 @@ fi
 # Sessionizer keybind (Ctrl+F) - after p10k loads
 bindkey -s '^f' 'tmux-sessionizer\n'
 
-# Local shell overrides (not tracked in git - for work-only env vars like GHE_API_TOKEN)
-[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"

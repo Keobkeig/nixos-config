@@ -32,13 +32,6 @@ in
   flake.modules.darwin.richie-mpb =
     { ... }:
     {
-      # macOS host (richie-mpb).
-      #
-      # Minimal nix-darwin migration: this brings the Mac up to parity with
-      # the workstation structurally, but deliberately does NOT yet manage
-      # system.defaults (dock, finder, keyboard) or Homebrew declaratively.
-      # Those are the natural next step once this is proven.
-
       nixpkgs.hostPlatform = "aarch64-darwin";
       nixpkgs.config.allowUnfree = true;
 
@@ -71,7 +64,6 @@ in
         promptInit = "";
       };
 
-      # Set once at install, then left alone — same contract as NixOS stateVersion.
       # macOS settings, as they were set by hand on this Mac. A new Mac gets them
       # on its first switch; change them here rather than in System Settings.
       system.defaults = {
@@ -110,6 +102,7 @@ in
         WindowManager.GloballyEnabled = false; # Stage Manager
       };
 
+      # Set once at install, then left alone — same contract as NixOS stateVersion.
       system.stateVersion = 7;
     };
 
@@ -134,7 +127,6 @@ in
       programs.zsh.profileExtra = ''
         eval "$(/opt/homebrew/bin/brew shellenv)"
         source ~/.orbstack/shell/init.zsh 2>/dev/null || :
-        export PATH="$HOME/.rokit/bin:$PATH"
       '';
 
       nix.gc = {

@@ -13,7 +13,10 @@
     let
       dir = "${config.home.homeDirectory}/nixos-config/dotfiles/vscode";
       user =
-        if pkgs.stdenv.isDarwin then "Library/Application Support/Code/User" else ".config/Code/User";
+        if pkgs.stdenv.hostPlatform.isDarwin then
+          "Library/Application Support/Code/User"
+        else
+          ".config/Code/User";
     in
     {
       home.file = lib.genAttrs [ "${user}/settings.json" "${user}/keybindings.json" ] (f: {

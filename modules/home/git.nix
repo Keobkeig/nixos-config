@@ -8,8 +8,8 @@
     }:
 
     let
-      isLinux = pkgs.stdenv.isLinux;
-      isDarwin = pkgs.stdenv.isDarwin;
+      isLinux = pkgs.stdenv.hostPlatform.isLinux;
+      isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
       repoPath = "${config.home.homeDirectory}/nixos-config";
     in
     {

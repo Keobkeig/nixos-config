@@ -13,6 +13,6 @@
         config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/claude/CLAUDE.md";
 
       # Where the PC's jobs drop their reports (`rex cp report.md mac:pc-inbox/`).
-      home.file."pc-inbox/.keep" = lib.mkIf pkgs.stdenv.isDarwin { text = ""; };
+      home.file."pc-inbox/.keep" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin { text = ""; };
     };
 }

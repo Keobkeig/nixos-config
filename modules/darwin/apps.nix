@@ -50,7 +50,6 @@
         "raycast"
         "rex-app"
         "roblox"
-        "robloxstudio"
         "scenebuilder"
         "session-manager-plugin"
         "slack-cli"

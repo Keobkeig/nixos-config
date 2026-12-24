@@ -32,6 +32,9 @@ in
           ${pull "${pkgs.git}/bin/git" "/usr/bin/sudo -u ${username} -H"}
           /run/current-system/sw/bin/darwin-rebuild switch --flake "$repo"
           echo "$(date): switched to $(${pkgs.git}/bin/git -C "$repo" rev-parse --short HEAD)"
+          # Home Manager's nix.gc runs as the user and can't drop root's system
+          # generations, so they piled up; this keeps two weeks of them.
+          nix-collect-garbage --delete-older-than 14d
         '';
         serviceConfig = {
           # launchd runs a missed calendar job when the Mac wakes.

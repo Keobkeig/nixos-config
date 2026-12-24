@@ -94,14 +94,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # herdr — agent-aware terminal multiplexer (not in our pinned nixpkgs yet).
-    # Pinned by tag; bump the tag to update. Deliberately does NOT follow our
-    # nixpkgs: herdr pins a newer nixpkgs + rust-overlay to build against.
-    herdr = {
-      url = "github:herdrdev/herdr/v0.8.2";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Rex — terminal multiplexer server for the Linux machines (prebuilt binary
     # flake, stable channel). flake.lock pins the release; `nix flake update rex`
     # moves to the newest one.

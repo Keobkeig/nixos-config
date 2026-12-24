@@ -1,4 +1,4 @@
-{ config, inputs, ... }:
+{ config, ... }:
 
 let
   inherit (config) palette;
@@ -14,9 +14,7 @@ in
     }:
 
     let
-      # herdr is not in our pinned nixpkgs yet, so it comes from its own flake,
-      # pinned by tag in flake.nix.
-      herdrPkg = inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      herdrPkg = pkgs.herdr;
 
       sessionizer = "${config.home.homeDirectory}/.local/scripts/herdr-sessionizer";
 

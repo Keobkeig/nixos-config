@@ -99,7 +99,7 @@ in
             # retaining rustup as the Rust toolchain owner.
             (pkgs.lib.hiPrio pkgs.rust-analyzer)
           ]
-          ++ lib.optionals pkgs.stdenv.isLinux (
+          ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (
             with pkgs;
             [
               unrar
@@ -109,7 +109,7 @@ in
               lsof
             ]
           )
-          ++ lib.optionals pkgs.stdenv.isDarwin (
+          ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin (
             with pkgs;
             [
               coreutils
