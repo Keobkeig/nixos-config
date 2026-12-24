@@ -9,11 +9,6 @@ typeset -U path
 # opam init (if exists)
 [[ ! -r ~/.opam/opam-init/init.zsh ]] || source ~/.opam/opam-init/init.zsh > /dev/null 2> /dev/null
 
-# Conda init (if exists on macOS)
-if [ -f "/opt/miniconda3/etc/profile.d/conda.sh" ]; then
-  . "/opt/miniconda3/etc/profile.d/conda.sh"
-fi
-
 # Bun
 if [ -d "$HOME/.bun" ]; then
   export BUN_INSTALL="$HOME/.bun"
