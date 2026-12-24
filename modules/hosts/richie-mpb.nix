@@ -81,7 +81,7 @@ in
           show-recents = false;
           mineffect = "scale";
           minimize-to-application = false;
-          wvous-br-corner = 14; # Quick Note
+          wvous-br-corner = 1; # no action (was Quick Note)
         };
         NSGlobalDomain = {
           AppleInterfaceStyle = "Dark";
