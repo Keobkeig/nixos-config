@@ -107,7 +107,7 @@ in
     };
 
   flake.modules.homeManager.richie-mpb =
-    { config, ... }:
+    { config, lib, ... }:
     {
       imports = [
         hm.base
@@ -135,7 +135,9 @@ in
         options = "--delete-older-than 14d";
       };
 
-      xdg.configFile."aerospace/aerospace.toml".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/aerospace/aerospace.toml";
+      # Linked, not copied: OmniWM reloads these on save, so edits apply without a switch.
+      xdg.configFile = lib.genAttrs [ "omniwm/settings.luau" "omniwm/init.luau" ] (f: {
+        source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/${f}";
+      });
     };
 }

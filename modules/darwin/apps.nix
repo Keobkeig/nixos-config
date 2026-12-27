@@ -16,11 +16,9 @@
         cleanup = "none";
       };
       taps = [
-        "nikitabobko/tap"
         "surgedm/tap"
       ];
       casks = [
-        "nikitabobko/tap/aerospace"
         "android-platform-tools"
         "android-studio"
         "arduino-ide"
@@ -40,6 +38,7 @@
         "locationsimulator"
         "mactex-no-gui"
         "obsidian"
+        "omniwm"
         "opencode-desktop"
         "openmtp"
         "orbstack"
