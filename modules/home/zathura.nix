@@ -3,7 +3,7 @@
     { config, pkgs, ... }:
 
     {
-      # Themed by Stylix on the workstation.
+      # Themed by Stylix where nixos.stylix is imported.
 
       programs.zathura = {
         enable = true;

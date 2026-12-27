@@ -28,7 +28,6 @@ the usual rules about destructive or outward-facing actions still apply.
 | PC (Windows, always on) | `keobkeig-pc` | `pc` | `rex cp 'pc:/C:/Users/Owner/...' .` (Windows paths); WSL work as described below |
 | PC's Ubuntu WSL | through `keobkeig-pc` | via `pc` | a Rex session on `pc` running `wsl.exe -d Ubuntu-24.04` (see below); files in `~/repos` |
 | iPhone, iPad | `iphone183`, `ipad-10th-gen-wifi` | none (client only) | no shell; send files with `tailscale file cp FILE iphone183:` |
-| NixOS workstation | `workstation` | none | configured but not in use |
 
 - `rex hosts` lists the Rex endpoints; `tailscale status` shows which devices are online.
   A device that is offline can't be reached: say so instead of retrying.

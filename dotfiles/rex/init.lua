@@ -75,7 +75,7 @@ rex.bind("ctrl+a>.", "session.next")
 -- Herdr: app
 rex.bind("ctrl+a>r", "client.config.reload")
 
--- Project jumper (replaces tmux/herdr sessionizer): pick a project on this
+-- Project jumper (replaces the tmux sessionizer): pick a project on this
 -- Mac or a host, then go to its session, creating it in that folder if needed.
 local HOME = os.getenv("HOME")
 local local_roots = { "/Users/Programming", HOME .. "/code", HOME .. "/projects", HOME .. "/src", HOME .. "/dev" }

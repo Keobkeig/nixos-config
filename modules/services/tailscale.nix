@@ -5,7 +5,7 @@
     services.tailscale = {
       enable = true;
       openFirewall = true;
-      # Tailscale SSH: `ssh workstation` from any tailnet device, no keys to copy.
+      # Tailscale SSH: `ssh <host>` from any tailnet device, no keys to copy.
       extraUpFlags = [ "--ssh" ];
     };
     networking.firewall.trustedInterfaces = [ "tailscale0" ];

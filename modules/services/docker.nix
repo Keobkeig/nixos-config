@@ -1,6 +1,8 @@
+{ config, ... }:
+
 {
   flake.modules.nixos.docker =
-    { config, pkgs, ... }:
+    { ... }:
 
     {
       # Docker daemon
@@ -13,6 +15,6 @@
         };
       };
 
-      # The docker group is added in modules/hosts/workstation via extraGroups.
+      users.users.${config.username}.extraGroups = [ "docker" ];
     };
 }

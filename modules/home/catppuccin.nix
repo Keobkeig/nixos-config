@@ -1,5 +1,5 @@
-# Catppuccin Macchiato for bat and btop, on hosts without Stylix (the
-# workstation's Stylix themes both itself).
+# Catppuccin Macchiato for bat and btop, on hosts without Stylix (Stylix
+# themes both itself).
 { inputs, ... }:
 
 {

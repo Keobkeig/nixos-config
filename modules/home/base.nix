@@ -1,5 +1,5 @@
 # Home Manager on every machine. Other files add to this same aspect
-# (git, zsh, herdr, ...), so a host gets all of it by importing `base`.
+# (git, zsh, tmux, ...), so a host gets all of it by importing `base`.
 { config, inputs, ... }:
 
 let
@@ -16,7 +16,7 @@ in
     {
       imports = [ inputs.nix-index-database.homeModules.nix-index ];
 
-      # Directories the tmux and herdr sessionizers search. Missing paths are
+      # Directories the tmux sessionizer searches. Missing paths are
       # silently ignored (find ... 2>/dev/null). A host's setting replaces this list.
       options.sessionizer.paths = lib.mkOption {
         type = lib.types.listOf lib.types.str;

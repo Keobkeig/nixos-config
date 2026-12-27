@@ -1,8 +1,16 @@
+{ inputs, ... }:
+
 {
   flake.modules.nixos.boot =
     { config, pkgs, ... }:
 
     {
+      nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.default ];
+      nix.settings = {
+        substituters = [ "https://xddxdd.cachix.org" ];
+        trusted-public-keys = [ "xddxdd.cachix.org-1:ay1HJyNDYmlSwj5NXQG065C8LfoqqKaTNCyzeixGjf8=" ];
+      };
+
       # CachyOS kernel.
       # The overlay exposes these under `cachyosKernels`, NOT as
       # `pkgs.linuxPackages_cachyos` -- that attribute has never existed, so the

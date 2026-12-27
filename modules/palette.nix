@@ -1,7 +1,7 @@
 # Catppuccin Macchiato, the single source of truth for colors that Nix generates.
 #
 # Why this exists: the same hexes were hand-copied into several generated configs
-# (herdr's [theme.custom], fzf's --color flags), so a palette tweak meant editing
+# (fzf's --color flags, herdr's theme), so a palette tweak meant editing
 # each one. Files that are deliberately writable-without-rebuild
 # (dotfiles/zsh/p10k.zsh, dotfiles/tmux/tmux.local.conf) keep
 # their own literals on purpose — they are not Nix's business.
