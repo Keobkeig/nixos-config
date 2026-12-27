@@ -59,9 +59,11 @@
           (lib.mkOrder 99999 ''
             # Zoxide MUST be initialized last - other plugins (direnv, syntax-highlighting)
             # can clobber its shell functions if loaded after it
-            # Also ensure the binary is in PATH so the generated `cd` function can find it
-            export PATH="${pkgs.zoxide}/bin:$PATH"
-            eval "$(${pkgs.zoxide}/bin/zoxide init zsh --cmd cd)"
+            # Use the profile path, not a pkgs.zoxide store path: the generated `cd` calls
+            # `command zoxide`, and a store path pins shells opened before a rebuild
+            # to the old binary (0.9 -> 0.11 changed the db file, so old shells saw an empty db).
+            export PATH="${config.home.profileDirectory}/bin:$PATH"
+            eval "$(zoxide init zsh --cmd cd)"
           '')
           (lib.mkOrder 100000 ''
             # Machine-local overrides — not managed by Nix, freely writable.
