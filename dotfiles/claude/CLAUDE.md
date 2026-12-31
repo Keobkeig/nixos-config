@@ -33,8 +33,13 @@ the usual rules about destructive or outward-facing actions still apply.
   A device that is offline can't be reached: say so instead of retrying.
 - Taildrop moves files between any two devices: `tailscale file cp FILE DEVICE:`. It
   lands in Downloads on the Mac and Windows.
-- TailRemote shows a machine's screen at `https://<tailscale name>.<tailnet>.ts.net:7443`;
-  that's for me, not for agents.
+- TailRemote shows and controls a machine's screen at `https://<tailscale name>.tail4b9e13.ts.net:7443`
+  (Mac: `richies-macbook-pro`; PC: `keobkeig-pc`). Agents may use it to work the other machine's
+  GUI: open that URL with Claude in Chrome, or in a browser through computer use. Use Rex or a
+  shell first; go through the screen only when there's no command-line way.
+- Computer use (Claude controlling this machine's own screen): on the Mac, Claude Code CLI after
+  `/mcp` → `computer-use` → Enable; on Windows, only the Claude Desktop app (Settings >
+  Capabilities > Enable computer use), not the CLI or WSL. Only one session can hold it at a time.
 
 Check which one you're on (`uname`: Darwin is the mac, Linux is the pc) and follow the matching section.
 
