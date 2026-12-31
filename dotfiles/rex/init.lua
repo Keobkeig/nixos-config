@@ -76,36 +76,49 @@ rex.bind("ctrl+a>.", "session.next")
 rex.bind("ctrl+a>r", "client.config.reload")
 
 -- Project jumper (replaces the tmux sessionizer): pick a project on this
--- Mac or a host, then go to its session, creating it in that folder if needed.
-local HOME = os.getenv("HOME")
+-- machine or a host, then go to its session, creating it in that folder if needed.
+-- Windows doesn't set HOME; there, only the PC's own projects are listed.
+local WINDOWS = os.getenv("OS") == "Windows_NT"
+local HERE = WINDOWS and "pc" or "mac"
+local HOME = os.getenv("HOME") or os.getenv("USERPROFILE") or ""
 local local_roots = { "/Users/Programming", HOME .. "/code", HOME .. "/projects", HOME .. "/src", HOME .. "/dev" }
 local local_projects = { HOME .. "/nixos-config" }
 -- Rex host label -> ssh alias and project roots (PowerShell on the PC).
-local host_roots = { pc = { ssh = "pc", roots = { [[D:\code]] } } }
+local pc_roots = { [[D:\code]] }
+local host_roots = WINDOWS and {} or { pc = { ssh = "pc", roots = pc_roots } }
 
 local function basename(p) return (p:gsub("[/\\]+$", ""):match("([^/\\]+)$")) end
+
+-- PowerShell that prints each project folder under the given roots.
+local function ps_list(roots)
+  local quoted = {}
+  for _, root in ipairs(roots) do quoted[#quoted + 1] = "'" .. root .. "'" end
+  return "Get-ChildItem -Directory " .. table.concat(quoted, ",") .. " | Where-Object Name -notlike '.*' | ForEach-Object FullName"
+end
 
 local function list_projects()
   local items = {}
   local function add(host, dir)
     items[#items + 1] = { id = host .. "|" .. dir, title = basename(dir), subtitle = dir,
-      detail = host, icon = host == "mac" and "folder" or "server" }
+      detail = host, icon = host == HERE and "folder" or "server" }
   end
-  local argv = { "find" }
-  for _, r in ipairs(local_roots) do argv[#argv + 1] = r end
-  for _, a in ipairs({ "-mindepth", "1", "-maxdepth", "1", "-type", "d", "!", "-name", ".*" }) do argv[#argv + 1] = a end
+  local argv
+  if WINDOWS then
+    argv = { "powershell.exe", "-NoProfile", "-Command", ps_list(pc_roots) }
+  else
+    argv = { "find" }
+    for _, r in ipairs(local_roots) do argv[#argv + 1] = r end
+    for _, a in ipairs({ "-mindepth", "1", "-maxdepth", "1", "-type", "d", "!", "-name", ".*" }) do argv[#argv + 1] = a end
+  end
   local r = rex.exec(argv, { timeout = 5, stderr = false })
   local dirs = {}
-  for line in ((r and r.stdout) or ""):gmatch("[^\n]+") do dirs[#dirs + 1] = line end
+  for line in ((r and r.stdout) or ""):gmatch("[^\r\n]+") do dirs[#dirs + 1] = line end
   table.sort(dirs, function(a, b) return basename(a):lower() < basename(b):lower() end)
-  for _, d in ipairs(local_projects) do add("mac", d) end
-  for _, d in ipairs(dirs) do add("mac", d) end
+  for _, d in ipairs(local_projects) do add(HERE, d) end
+  for _, d in ipairs(dirs) do add(HERE, d) end
   -- ponytail: one ssh per host per open (~1s); cache if hosts multiply.
   for label, h in pairs(host_roots) do
-    local quoted = {}
-    for _, root in ipairs(h.roots) do quoted[#quoted + 1] = "'" .. root .. "'" end
-    local rr = rex.exec({ "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=4", h.ssh,
-      "Get-ChildItem -Directory " .. table.concat(quoted, ",") .. " | Where-Object Name -notlike '.*' | ForEach-Object FullName" },
+    local rr = rex.exec({ "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=4", h.ssh, ps_list(h.roots) },
       { timeout = 8, stderr = false })
     for line in ((rr and rr.ok and rr.stdout) or ""):gmatch("[^\r\n]+") do add(label, line) end
   end
@@ -127,7 +140,7 @@ rex.action{
     local host, dir = id:match("^([^|]+)|(.+)$")
     if host == nil then error("project must look like host|path", 0) end
     local srv = rex
-    if host ~= "mac" then
+    if host ~= HERE then
       local ok, s = pcall(rex.server, host)
       if not ok then error("Rex can't reach host " .. host .. ". Add it in Rex with Add Remote Host….", 0) end
       srv = s
