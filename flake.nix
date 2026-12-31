@@ -83,11 +83,9 @@
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
 
     # Fast-moving AI CLIs (claude-code, opencode, gemini-cli), updated daily
-    # upstream, so they don't wait on nixpkgs.
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # upstream, so they don't wait on nixpkgs. No nixpkgs `follows`: they're only
+    # tested against their own pin (gemini-cli broke when ours moved to Node 26).
+    llm-agents.url = "github:numtide/llm-agents.nix";
 
     # Rex — terminal multiplexer server for the Linux machines (prebuilt binary
     # flake, stable channel). flake.lock pins the release; `nix flake update rex`
