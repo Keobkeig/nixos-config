@@ -94,6 +94,38 @@ function Backup-Directory {
     Copy-Item -LiteralPath $Path -Destination $destination -Recurse -Force
 }
 
+function Set-WindowsTerminalFont {
+    param(
+        [Parameter(Mandatory)]
+        [string] $Path,
+
+        [Parameter(Mandatory)]
+        [string] $Face
+    )
+
+    if (-not (Test-Path -LiteralPath $Path)) {
+        Write-Warning "Windows Terminal settings not found at '$Path'. Open Windows Terminal once, then rerun."
+        return
+    }
+
+    $settings = Get-Content -LiteralPath $Path -Raw -Encoding utf8 | ConvertFrom-Json
+    $node = $settings
+    foreach ($name in 'profiles', 'defaults', 'font') {
+        if (-not $node.PSObject.Properties[$name]) {
+            $node | Add-Member -NotePropertyName $name -NotePropertyValue ([pscustomobject]@{})
+        }
+        $node = $node.$name
+    }
+
+    if ($node.PSObject.Properties['face'] -and $node.face -eq $Face) {
+        return
+    }
+
+    Backup-Directory -Path $Path
+    $node | Add-Member -NotePropertyName 'face' -NotePropertyValue $Face -Force
+    $settings | ConvertTo-Json -Depth 32 | Set-Content -LiteralPath $Path -Encoding utf8
+}
+
 function New-Shortcut {
     param(
         [Parameter(Mandatory)]
@@ -314,6 +346,10 @@ if ($Role -eq 'Work') {
         -Source (Join-Path $configRoot 'microsoft-web-macchiato') `
         -Destination $microsoftWebTarget
 }
+
+Set-WindowsTerminalFont `
+    -Path (Join-Path $env:LOCALAPPDATA 'Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json') `
+    -Face 'JetBrainsMono NF'
 
 $wallpaperTarget = Join-Path $env:USERPROFILE 'Pictures\Wallpapers'
 New-Item -ItemType Directory -Path $wallpaperTarget -Force | Out-Null

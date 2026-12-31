@@ -15,7 +15,7 @@ machine. This snapshot was last verified on October 1, 2026.
    winget --version
    ```
 
-JetBrainsMono NF is used by YASB. Install that Nerd Font before judging icon or
+JetBrainsMono NF is used by YASB and Windows Terminal. Install that Nerd Font before judging icon or
 text alignment. Raycast, Zen Browser, VS Code, Zed, Edge, Outlook, and Teams are
 optional; their YASB launchers remain visible even when an application is not
 installed.
