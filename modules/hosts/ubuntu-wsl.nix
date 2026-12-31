@@ -36,6 +36,8 @@ in
 
       home.packages = [
         inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
+        # Gaming vs working: freezes WSL GPU jobs while a game runs (pc-mode game|work|evict|status).
+        (pkgs.writeShellScriptBin "pc-mode" (builtins.readFile ../../dotfiles/pc-mode/pc-mode.sh))
         # The Windows Rex CLI, so WSL can reach the PC's Rex server and other hosts (-S mac).
         (pkgs.writeShellScriptBin "rex" ''
           # rex.exe resolves /abs paths against the Windows cwd (C:\ under /mnt/c), so hand it
