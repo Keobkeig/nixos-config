@@ -35,6 +35,7 @@ The installer:
 5. Imports wallpapers directly from `ashish0kumar/windots` when requested.
 6. Applies `doom-catppuccin-l3.png` when that wallpaper is available.
 7. Auto-hides the Windows taskbar unless `-KeepTaskbarVisible` is supplied.
+8. Sets the default Windows Terminal font to JetBrainsMono NF.
 
 On a personal machine, add `-Role Personal`. It drops the Outlook meeting,
 VPN status, and battery widgets and the Microsoft 365 Edge wrappers. It also
