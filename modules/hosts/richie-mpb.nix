@@ -35,6 +35,23 @@ in
       nixpkgs.hostPlatform = "aarch64-darwin";
       nixpkgs.config.allowUnfree = true;
 
+      # gitstatus (powerlevel10k's git backend) bundles an old libgit2 that newer
+      # clang rejects. Drop this once https://github.com/NixOS/nixpkgs/pull/609150
+      # reaches nixos-unstable.
+      nixpkgs.overlays = [
+        (_final: prev: {
+          gitstatus = prev.gitstatus.override {
+            callPackage =
+              path: args:
+              (prev.callPackage path args).overrideAttrs (old: {
+                env = (old.env or { }) // {
+                  NIX_CFLAGS_COMPILE = (old.env.NIX_CFLAGS_COMPILE or "") + " -Wno-error=incompatible-pointer-types";
+                };
+              });
+          };
+        })
+      ];
+
       # Determinate owns the Nix install and daemon, and nix-darwin wants to as
       # well. This is the supported opt-out (it replaces the older
       # `nix.enable = false`), and it is why `nix.*` options are unavailable on
