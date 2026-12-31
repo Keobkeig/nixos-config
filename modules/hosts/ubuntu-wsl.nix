@@ -62,6 +62,10 @@ in
         "/mnt/d/code"
       ];
 
+      # No keyring runs in WSL, so the libsecret helper from modules/home/git.nix can't store
+      # HTTPS logins. Send github.com URLs over SSH instead.
+      programs.git.settings.url."git@github.com:".insteadOf = "https://github.com/";
+
       home.sessionVariables.NH_FLAKE = "${config.home.homeDirectory}/nixos-config";
     };
 }
