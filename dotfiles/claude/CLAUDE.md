@@ -58,3 +58,4 @@ You're often an overnight job started from the Mac with nobody watching.
 - Write a short report (what you did, what's left, what failed, with the commands and output that prove it) and copy it to the Mac: `rex cp report-TOPIC.md mac:pc-inbox/`.
 - When you finish, leave a heads-up session on the Mac: `rex -S mac new pc-TOPIC --keep-open -- cat pc-inbox/report-TOPIC.md`.
 - Don't push to main, merge, or delete anything on the Mac; leave those decisions for me.
+- If a GPU job sits in state `T` (stopped), `pc-mode status` probably says GAME: I'm gaming and it froze the job on purpose. Don't resume or restart it; it resumes when I run `pc-mode work`.
