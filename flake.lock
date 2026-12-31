@@ -161,11 +161,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798592571,
-        "narHash": "sha256-zRyND+RNDhX0XYI9PxM/KD+fSRlSfOsAYVz0JzcMZHg=",
+        "lastModified": 1798694176,
+        "narHash": "sha256-pxBbYVACEh24q2/Fb+GhvoxlDoDnGX2e5JEiOXS+fgk=",
         "owner": "duxlabs-dev",
         "repo": "dux-greeter",
-        "rev": "ba31180c8b3c2136cc6e7058ab4d3314e6b64a46",
+        "rev": "3d46b8f6f2f8887a282bd115d12c426c7e6a2a4f",
         "type": "github"
       },
       "original": {
@@ -273,11 +273,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798657188,
-        "narHash": "sha256-QwTq2V+SfRwLvGpbOxJ8umhbULGQBNzhA0ELxLw1lg0=",
+        "lastModified": 1798728879,
+        "narHash": "sha256-pJWoGlGL32jVXMg8wFl6gaAftu4Y6b/TE3R8tAts7cM=",
         "owner": "AvengeMedia",
         "repo": "DankMaterialShell",
-        "rev": "98a2a820af5a62f3ac985634039820620192fc13",
+        "rev": "468d508e48281b61adb8e6d2d587665676100cd2",
         "type": "github"
       },
       "original": {
@@ -593,11 +593,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798679952,
-        "narHash": "sha256-O2VZZE6rLhCEV3zq4XE05rw4VYOo8jJ1pwSi5+u1oTw=",
+        "lastModified": 1798711159,
+        "narHash": "sha256-mhHMkjFY5zemqBQaomMkEaT4Gg1xAOop4/ZLpFvKas0=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "18820985cc933b74206f92dd6ab37dd4a9e8102d",
+        "rev": "8d72f8317b87ba0ff335197333dd39fd0b31ab38",
         "type": "github"
       },
       "original": {
